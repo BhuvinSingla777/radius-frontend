@@ -2,12 +2,11 @@ const fmt = (v, d = 2) => (v == null || Number.isNaN(v) ? "—" : Number(v).toFi
 
 export default function MetricsGrid({ result }) {
   const bs = result.brainstorming_methods || result.alternative_methods || {};
-  const rg = result.research_grade || {};
-  const summary = rg.summary || {};
   const fdc = bs.fixed_distance_circle || {};
   const ptd = bs.projected_tip_distance || {};
   const ia = bs.inscribed_angle || {};
   const tipVal = bs.tip_validation || {};
+  const bv = bs.blade_value?.blade_value || {};
 
   const m1 = fdc.median_radius_nm ?? fdc.headline_value ?? fdc.mean_radius_nm;
   const m2 = ptd.median_distance_l_nm ?? ptd.headline_value ?? ptd.mean_distance_l_nm;
@@ -16,12 +15,16 @@ export default function MetricsGrid({ result }) {
   return (
     <section className="metrics-grid">
       <article className="metric-card highlight research-card">
-        <span className="metric-label">Osculating circle R</span>
+        <span className="metric-label">Blade Value — D / l / α</span>
         <span className="metric-value">
-          {summary.mean_radius_um != null ? `${fmt(summary.mean_radius_um, 3)} μm` : "—"}
+          {bv.inscribed_diameter_nm != null ? `${fmt(bv.inscribed_diameter_nm)} nm` : "—"}
         </span>
         <span className="metric-sub">
-          {summary.accepted_count ?? 0} accepted · conf {summary.mean_confidence != null ? `${fmt(summary.mean_confidence * 100, 1)}%` : "—"}
+          l {bv.distance_to_tip_nm != null ? `${fmt(bv.distance_to_tip_nm)} nm` : "—"}
+          {" · "}
+          α {bv.included_angle_deg != null ? `${fmt(bv.included_angle_deg)}°` : "—"}
+          {" · "}
+          {bs.blade_value?.n_tips ?? 0} tips
         </span>
       </article>
       <article className="metric-card">

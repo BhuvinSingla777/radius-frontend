@@ -1,4 +1,5 @@
 import { fileUrl } from "../api";
+import BladeValueTable from "./BladeValueTable";
 import MethodPanel from "./MethodPanel";
 import MetricsGrid from "./MetricsGrid";
 import RadiiTable from "./RadiiTable";
@@ -53,12 +54,16 @@ const METHOD_CONFIG = [
       { key: "peak_x", label: "X", format: (v) => fmt(v, 1) },
       { key: "peak_y", label: "Y", format: (v) => fmt(v, 1) },
       { key: "distance_l_nm", label: "l (nm)", format: (v) => fmt(v) },
+      { key: "included_angle_deg", label: "α (°)", format: (v) => fmt(v) },
+      { key: "area_under_curve_nm2", label: "A (nm²)", format: (v) => fmt(v, 1) },
     ],
     rowMap: (c) => ({
       peak_id: c.peak_id,
       peak_x: c.peak_location?.[0],
       peak_y: c.peak_location?.[1],
       distance_l_nm: c.distance_l_nm,
+      included_angle_deg: c.included_angle_deg,
+      area_under_curve_nm2: c.area_under_curve_nm2,
     }),
   },
   {
@@ -153,6 +158,8 @@ export default function ResultsDashboard({ result }) {
       <ProtocolBanner protocol={protocol} />
       <MetricsGrid result={result} />
 
+      <BladeValueTable bladeValue={bs.blade_value} files={result.files} />
+
       {(tipVal.n_detected_candidates != null) && (
         <p className="muted tip-validation-line">
           Tip validation: {tipVal.n_accepted ?? 0} accepted / {tipVal.n_detected_candidates} candidates
@@ -190,11 +197,11 @@ export default function ResultsDashboard({ result }) {
 
       <section className="card image-card card-tint-sage">
         <div className="card-header">
-          <h3>{(result.radius_results || []).length > 0 ? "Hough serration overview" : "Validated tips overview"}</h3>
+          <h3>Whiteboard overlay — flanks · α · d · inscribed R</h3>
           <a className="link-btn" href={annotated} download>Download PNG</a>
         </div>
         <div className="image-frame">
-          <img src={`${annotated}?t=${Date.now()}`} alt="Tip detection overview" />
+          <img src={`${annotated}?t=${Date.now()}`} alt="Whiteboard tip geometry overlay" />
         </div>
       </section>
 
