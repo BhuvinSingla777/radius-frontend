@@ -190,11 +190,11 @@ export default function ResultsDashboard({ result }) {
 
       <section className="card image-card card-tint-sage">
         <div className="card-header">
-          <h3>Hough serration overview</h3>
+          <h3>{(result.radius_results || []).length > 0 ? "Hough serration overview" : "Validated tips overview"}</h3>
           <a className="link-btn" href={annotated} download>Download PNG</a>
         </div>
         <div className="image-frame">
-          <img src={`${annotated}?t=${Date.now()}`} alt="Hough serration overview" />
+          <img src={`${annotated}?t=${Date.now()}`} alt="Tip detection overview" />
         </div>
       </section>
 
@@ -226,7 +226,9 @@ export default function ResultsDashboard({ result }) {
       </div>
 
       <ValidationPanel validation={result.validation} files={result.files} />
-      <RadiiTable rows={result.radius_results || []} files={result.files} />
+      {(result.radius_results || []).length > 0 && (
+        <RadiiTable rows={result.radius_results} files={result.files} />
+      )}
     </div>
   );
 }
